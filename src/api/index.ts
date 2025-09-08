@@ -3,9 +3,9 @@ import {ApiError, ApiResponse, ApiSuccess, Category} from '@/api/types';
 
 const origin = 'https://newsapi.org';
 
-export const getTopHeadlines: (page: number, abortSignal: AbortSignal, category?: Category, query?: string) => Promise<ApiResponse> = async (page, abortSignal, category, query) => {
+export const getTopHeadlines: (page: number, pageSize: number, abortSignal: AbortSignal, category?: Category, query?: string) => Promise<ApiResponse> = async (page, pageSize, abortSignal, category, query) => {
     const params:{[key: string]: any} = {
-        pageSize: 10,
+        pageSize,
         page,
         country: 'us',
     };
